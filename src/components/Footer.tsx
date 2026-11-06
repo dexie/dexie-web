@@ -175,12 +175,6 @@ const Footer = () => {
                     Störtloppsvägen 14, Hägersten, Stockholm
                   </Typography>
                 </Box>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <LocationOn sx={{ mr: 1, fontSize: 20 }} />
-                  <Typography variant="body2" sx={{ color: "#dee2e6" }}>
-                    Oxtorget 4, Växjö
-                  </Typography>
-                </Box>
               </Box>
             </Box>
 
@@ -194,7 +188,7 @@ const Footer = () => {
                   color: "#ffffff",
                 }}
               >
-                Our Locations
+                Location
               </Typography>
               <Box
                 sx={{
@@ -208,7 +202,7 @@ const Footer = () => {
                 }}
               >
                 <iframe
-                  src="https://www.google.com/maps/embed/v1/search?key=AIzaSyDmOtclVWnqNu30_6OQ_NFVOhdOa6NFOA4&q=Störtloppsvägen+14+Hägersten+Sweden|Oxtorget+4+Växjö+Sweden&center=57.5,16&zoom=5&maptype=satellite"
+                  src="https://www.google.com/maps/embed/v1/search?key=AIzaSyDmOtclVWnqNu30_6OQ_NFVOhdOa6NFOA4&q=Störtloppsvägen+14+Hägersten+Sweden&center=59.3,18&zoom=11&maptype=satellite"
                   width="100%"
                   height="100%"
                   style={{ border: 0, borderRadius: "8px" }}
