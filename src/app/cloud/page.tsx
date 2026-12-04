@@ -31,6 +31,9 @@ export const metadata: Metadata = {
     "supabase alternative",
     "y.js sync",
     "crdt collaboration",
+    "post-quantum tls",
+    "quantum-safe encryption",
+    "ml-kem-768",
   ],
   openGraph: {
     title: "Dexie Cloud \u2014 Turn your app into a SaaS in minutes",
@@ -74,6 +77,7 @@ import TypeWriter from "@/components/content/shared/TypeWriter";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import RocketLaunchIcon from "@mui/icons-material/RocketLaunch";
+import ShieldIcon from "@mui/icons-material/Shield";
 
 // --- Benefits: 6 key capabilities ---
 const capabilities: BenefitItem[] = [
@@ -423,6 +427,12 @@ const faqItems = [
     question: "What development complexity does Dexie Cloud eliminate?",
     answer:
       "Traditional multi-user apps require building an API layer, authentication service, sync protocol, real-time WebSocket infrastructure, conflict resolution logic, and access control \u2014 often duplicated across both frontend and backend. With Dexie Cloud, all of this is built in. You write data locally with Dexie.js and sync, auth, conflict resolution, and collaboration are handled automatically. This dramatically reduces code complexity, eliminates entire categories of bugs, and cuts time to market significantly.",
+  },
+  {
+    id: 11,
+    question: "Is data transmission protected against future quantum computing threats?",
+    answer:
+      "Yes. Dexie Cloud supports hybrid post-quantum TLS 1.3 using the NIST-standardized ML-KEM-768 algorithm combined with X25519. This protects data in transit against harvest-now, decrypt-later attacks, helping safeguard sensitive customer data against future quantum threats without requiring any changes to application code.",
   },
 ];
 
@@ -858,6 +868,103 @@ db.cloud.configure({
             "Built-in capabilities that replace months of backend work",
         }}
       />
+
+      <Divider />
+
+      {/* SECTION 5B - POST-QUANTUM RESISTANT TRANSPORT ENCRYPTION */}
+      <Box
+        id="post-quantum-security"
+        sx={{
+          color: "#dee2e6",
+          py: { xs: 6, md: 8 },
+          backgroundColor: "#000000",
+        }}
+      >
+        <Box sx={{ maxWidth: "1200px", margin: "0 auto", px: 3 }}>
+          <Box
+            sx={{
+              p: { xs: 3.5, md: 5 },
+              borderRadius: "16px",
+              background:
+                "linear-gradient(135deg, rgba(199, 125, 255, 0.08) 0%, rgba(30, 30, 40, 0.9) 100%)",
+              border: "1px solid rgba(199, 125, 255, 0.3)",
+              display: "flex",
+              flexDirection: { xs: "column", md: "row" },
+              alignItems: { xs: "flex-start", md: "center" },
+              gap: { xs: 3, md: 4 },
+            }}
+          >
+            <Box
+              sx={{
+                width: { xs: 54, md: 64 },
+                height: { xs: 54, md: 64 },
+                borderRadius: "12px",
+                backgroundColor: "rgba(199, 125, 255, 0.15)",
+                border: "1px solid #c77dff",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+              }}
+            >
+              <ShieldIcon sx={{ color: "#c77dff", fontSize: { xs: 30, md: 36 } }} />
+            </Box>
+            <Box sx={{ flex: 1 }}>
+              <Typography
+                variant="overline"
+                sx={{
+                  color: "#c77dff",
+                  fontWeight: 700,
+                  letterSpacing: "0.12em",
+                  display: "block",
+                  mb: 0.5,
+                }}
+              >
+                FUTURE-PROOF SECURITY
+              </Typography>
+              <Typography
+                variant="h4"
+                component="h2"
+                sx={{
+                  color: "#ffffff",
+                  fontWeight: 700,
+                  mb: 1.5,
+                  fontSize: { xs: "1.35rem", md: "1.75rem" },
+                }}
+              >
+                Post-Quantum Resistant Transport Encryption
+              </Typography>
+              <Typography
+                variant="body1"
+                sx={{
+                  color: "#dee2e6",
+                  opacity: 0.9,
+                  lineHeight: 1.7,
+                  mb: 1,
+                  fontSize: { xs: "0.95rem", md: "1.05rem" },
+                }}
+              >
+                Dexie Cloud supports hybrid post-quantum TLS 1.3 using the
+                NIST-standardized ML-KEM-768 algorithm combined with X25519.
+                This protects data in transit against harvest-now, decrypt-later
+                attacks, helping safeguard sensitive customer data against future
+                quantum computing threats.
+              </Typography>
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "#dee2e6",
+                  opacity: 0.65,
+                  fontSize: { xs: "0.85rem", md: "0.95rem" },
+                }}
+              >
+                Post-quantum key exchange is available to compatible clients
+                without requiring any changes to application code.
+              </Typography>
+            </Box>
+          </Box>
+        </Box>
+      </Box>
 
       <Divider />
 
