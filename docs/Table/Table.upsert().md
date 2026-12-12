@@ -22,7 +22,7 @@ table.upsert(key, changes);
 
 ### Return Value
 
-A [Promise](/docs/Promise/Promise) with a boolean: true if object was created or false if an existing object was updated.
+A [Promise](/docs/Promise/Promise) with a boolean: true if an existing object was updated or false if a new object was created.
 
 ### Remarks
 
@@ -44,17 +44,17 @@ When creating a new object:
 ### Sample
 
 ```javascript
-db.friends.upsert(2, { name: 'Number 2' }).then((wasCreated) => {
-  console.log(`Friend was ${wasCreated ? 'created' : 'updated'}`);
+db.friends.upsert(2, { name: 'Number 2' }).then((wasUpdated) => {
+  console.log(`Friend was ${wasUpdated ? 'updated' : 'created'}`);
 });
 ```
 
 ```javascript
 // If 'id' is the primary key and inbound
-db.friends.upsert(2, { name: 'Number 2' }).then((wasCreated) => {
+db.friends.upsert(2, { name: 'Number 2' }).then((wasUpdated) => {
   // If friend with id=2 exists: updates name
   // If friend with id=2 doesn't exist: creates {id: 2, name: "Number 2"}
-  console.log(`Friend was ${wasCreated ? 'created' : 'updated'}`);
+  console.log(`Friend was ${wasUpdated ? 'updated' : 'created'}`);
 });
 ```
 
