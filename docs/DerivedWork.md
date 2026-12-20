@@ -39,6 +39,7 @@ Did you write something based on Dexie? Feel free to list it here.
 - [Dexie.Syncable](https://old.dexie.org/docs/Syncable/Dexie.Syncable.js)
 - [Dexie-mongoify](https://github.com/YuriSolovyov/Dexie-mongoify) _MongoDB style API for Dexie_
 - [dexie-batch](https://github.com/raphinesse/dexie-batch) _Fetch DB entries in batches to improve performance_
+- [dexie-paymos](https://github.com/Paymos-labs/dexie-paymos) _Offline-first IndexedDB POS invoice queue, monotonic reconciliation addon, and HMAC-SHA256 sync proxy for [Paymos](https://paymos.io/)_
 
 ## Known Adapters
 
