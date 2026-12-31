@@ -6,11 +6,11 @@ title: "Get started with Dexie in Svelte"
   <img src="/assets/images/framework/Svelte_Logo.svg" style="width:50px;margin: 0 10px 0 0">
 <br/>
 <br/>
-Dexie v4.x comes with the best Svelte- and Sveltekit support.
+Dexie v4.x comes with the best Svelte and Sveltekit support.
 
-In version 3.2 we've introduced **live queries** - queries that observe the result and make your component mirror the data in real time and in version 4.0.1-alpha.10 we improved the typing compability and SvelteKit support of liveQuery().
+In version 3.2 we've introduced **live queries** - queries that observe the result and make your component mirror the data in real time. In version 4.0.1-alpha.10, we improved the typing compatibility and SvelteKit support of liveQuery().
 
-If a change is made (by the app itself or from an external tab or worker), a binary range tree algorithm will efficiently detect whether those changes would affect your queries and if so, re-execute your callback and re-render component.
+If a change is made (by the app itself or from an external tab or worker), a binary range tree algorithm will efficiently detect whether those changes would affect your queries and if so, re-execute your callback and trigger fine-grained updates to the DOM.
 [Here's a sample app demonstrates it](https://stackblitz.com/edit/vitejs-vite-gjzr7xhn?file=src%2FApp.svelte).
 
 [liveQuery()](</docs/liveQuery()>) can be explained like this: **It observes the result of a promise-returning function that queries Dexie** _(In contrast to just execute it imperatively)_.
@@ -20,7 +20,7 @@ Calling them from within the scope of the callback passed to [liveQuery()](</doc
 
 # 1. Create a Svelte project
 
-Here we refer to Svelte's own [Getting Started](https://svelte.dev/blog/the-easiest-way-to-get-started) page.
+Here we refer to Svelte's own [Getting Started](https://svelte.dev/docs/svelte/getting-started) page.
 
 <br/>
 
@@ -74,8 +74,6 @@ export type { Friend }
 export { db }
 ```
 
-_See also [issue 1560](https://github.com/dexie/Dexie.js/issues/1560) containing a solution to improve typings for `liveQuery()` in case you want a more precise typings of the '$' vars._
-
 # 4. Create a component that adds some data
 
 Writing to the database can be done using [Table.add()](</docs/Table/Table.add()>), [Table.put()](</docs/Table/Table.put()>), [Table.update()](</docs/Table/Table.update()>) and [Collection.modify()](</docs/Collection/Collection.modify()>) - see Dexie's [quick reference](/docs/API-Reference#add-items) for examples. Here we're gonna create a simple Svelte component that allows the user to add friends into the database using [Table.add()](</docs/Table/Table.add()>).
@@ -85,12 +83,12 @@ Writing to the database can be done using [Table.add()](</docs/Table/Table.add()
 <script>
   import { db } from "./db";
 
-  export let defaultAge = 21;
+  const { defaultAge = 21 } = $props();
 
-  let status = "";
+  let status = $state("");
 
-  let friendName = "";
-  let friendAge = defaultAge;
+  let friendName = $state("");
+  let friendAge = $state(defaultAge);
 
   async function addFriend() {
     try {
@@ -129,7 +127,7 @@ Writing to the database can be done using [Table.add()](</docs/Table/Table.add()
         bind:value={friendAge} />
     </label>
     <br />
-    <button on:click={addFriend}>Add Friend</button>
+    <button onclick={addFriend}>Add Friend</button>
   </fieldset>
 </div>
 ```
@@ -163,7 +161,7 @@ _To make more detailed queries, refer to Dexie's [quick reference for querying i
 
 Notice two things here:
 
-1. liveQuery() returns a reactive Svelte Store (or actually an Observable that happens to comply with the [The Svelte Store Contract](https://svelte.dev/docs#component-format-script-4-prefix-stores-with-$-to-access-their-values)). To access the reactive value of a Svelte Store, friends needs to be prefixed with $, `$friends`.
+1. liveQuery() returns a reactive Svelte Store (or actually an Observable that happens to comply with the [The Svelte Store Contract](https://svelte.dev/docs/svelte/stores#Store-contract)). To access the reactive value of a Svelte Store, friends needs to be prefixed with $, `$friends`.
 2. The result will be undefined momentarily before the very initial result arrives - which explains why we need the `{#if $friends}` condition.
 
 # 6. Pass some query params
@@ -178,23 +176,28 @@ This time let's also use async / await (for pedagogical reasons only - it makes 
   import { db } from "./db";
 
   // Query parameters:
-  export let minAge = 18;
-  export let maxAge = 65;
+  const { minAge = 18, maxAge = 65 } = $props();
 
   //
   // Query
   //
-  $: friends = liveQuery(async () => {
-    //
-    // Query Dexie's API
-    //
-    const friends = await db.friends
-      .where('age')
-      .between(minAge, maxAge)
-      .toArray();
+  const friends = $derived.by(() => {
+    // synchronously specify vars that affect query:
+    void minAge;
+    void maxAge;
+    
+    return liveQuery(async () => {
+      //
+      // Query Dexie's API
+      //
+      const friends = await db.friends
+        .where('age')
+        .between(minAge, maxAge)
+        .toArray();
 
-    // Return result
-    return friends;
+      // Return result
+      return friends;
+    });
   });
 </script>
 <ul>
@@ -208,7 +211,7 @@ This time let's also use async / await (for pedagogical reasons only - it makes 
 
 Notice two things in the above example:
 
-1. As the query depends on the minAge and maxAge params, it needs to be declared as `$: friends` rather than just `let friends`, so that the query will update if a parent component changes minAge or maxAge.
+1. As the query depends on the minAge and maxAge parameters, it needs to be wrapped inside a `$derived.by` rune. Because Svelte tracks dependencies synchronously and liveQuery executes its callback asynchronously, Svelte won't automatically see the variables read inside the query. For the query to update if a parent component changes minAge or maxAge, you need to explicitly read the reactive variables (`void minAge; void maxAge;`) synchronously somewhere within the `$derived.by` block before the asynchronous boundary, most recommended to be at the top of the block before calling liveQuery().
 2. The async callback is just a plain async function that can compute any type of result based on what it queries. It can use Promise.all() to query things in parallel or query things sequentially after each other. Any Dexie-call along the way will be marked for observation. In any case the end result will become observed.
 
 # 7. Put it together
@@ -239,7 +242,7 @@ Test out how to edit query parameters and watch the live results update, or open
 
 ## Make query parameters editable
 
-Add a new component that allows the user to specify `minAge` and `maxAge` and pass those into the props to `<FriendList>`. You will notice that updating the props will also be instantly reflected in the query results of your app (also demonstrated in [this already cooked app](https://2n8bd.csb.app/))
+Add a new component that allows the user to specify `minAge` and `maxAge` and pass those into the props to `<FriendList>`. You will notice that updating the props will also be instantly reflected in the query results of your app (also demonstrated in [this already cookied app](https://2n8bd.csb.app/))
 
 ## Run app in multiple windows
 
@@ -252,6 +255,7 @@ _NOTE: IndexedDB is tied to using same browser and same origin. Sync across diff
 Do something similar to [this sample](/docs/API-Reference#joining) and observe the result of a function similar to `getBandsStartingWithA()` (a function that compose a result from multiple related queries). Notice that any change that affects any of the queries will make the component rerender, including the related data.
 
 <hr/>
+
 # More Samples and Resources
 
 - [Play with Dexie.js and Svelte in Stackblitz](https://stackblitz.com/edit/vitejs-vite-gjzr7xhn?file=src%2FApp.svelte)
