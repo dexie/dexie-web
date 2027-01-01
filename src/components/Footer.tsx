@@ -254,7 +254,7 @@ const Footer = () => {
                 textAlign: { xs: "center", lg: "left" },
               }}
             >
-              © 2014-2025 Awarica AB
+              © 2014-2027 Awarica AB
             </Typography>
 
             {/* Social Links */}
